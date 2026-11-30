@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>47.BL. ASEM — Yemek &amp; Yoklama Sistemi</title>
-  <meta name="description" content="Bursa-Işıklar JAMYO 47.BL. ASEM Aralık 2026 aylık yemek listesi, mini tabldot ve mobil yemek yoklama bildirim sistemi." />
+  <meta name="description" content="Bursa-Işıklar JAMYO 47.BL. ASEM Aralık 2026 aylık yemek listesi, mini tabldot ve canlı online yemek yoklama sistemi." />
 
   <!-- Google Fonts: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -33,10 +33,10 @@
   <div class="max-w-md mx-auto min-h-screen flex flex-col bg-slate-100 shadow-2xl sm:border-x sm:border-slate-300/70">
 
     <!-- ===================================================================== -->
-    <!-- 1. KOMPAKT ÜST BAR (HEADER)                                           -->
+    <!-- 1. KOMPAKT ÜST BAR (HEADER) + CANLI BAĞLANTI GÖSTERGESİ               -->
     <!-- ===================================================================== -->
     <header class="sticky top-0 z-30 bg-slate-900 text-white px-3 py-2 flex items-center justify-between gap-2 shadow-md">
-      <!-- Sol: Birlik Rozeti & Başlık -->
+      <!-- Sol: Birlik Rozeti, Başlık ve Canlı Durum Rozeti -->
       <div class="flex items-center gap-2 min-w-0">
         <div class="w-8 h-8 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center shrink-0">
           <svg class="w-4 h-4 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -46,7 +46,17 @@
           </svg>
         </div>
         <div class="min-w-0">
-          <h1 class="text-[13px] font-extrabold tracking-tight leading-none text-white truncate">47.BL. ASEM</h1>
+          <div class="flex items-center gap-1.5">
+            <h1 class="text-[13px] font-extrabold tracking-tight leading-none text-white truncate">47.BL. ASEM</h1>
+            <!-- Canlı Bağlantı Göstergesi -->
+            <span
+              id="connBadge"
+              class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-[9px] font-extrabold leading-none shrink-0"
+            >
+              <span id="connDot" class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+              <span id="connText">Senkronize...</span>
+            </span>
+          </div>
           <p class="text-[10px] font-semibold text-slate-400 tracking-wide leading-tight mt-0.5 truncate">Işıklar JAMYO • Yemek &amp; Yoklama</p>
         </div>
       </div>
@@ -311,7 +321,7 @@
       </section>
 
       <!-- =================================================================== -->
-      <!-- 5. 2x2 HIZLI DURUM BUTONLARI (TEK DOKUNUŞLA BİLDİRİM)               -->
+      <!-- 5. 2x2 HIZLI DURUM BUTONLARI (TEK DOKUNUŞLA ONLINE BİLDİRİM)        -->
       <!-- =================================================================== -->
       <section aria-label="Hızlı Durum Bildirimi" class="rounded-2xl bg-white border border-slate-200/90 shadow-sm p-2 space-y-1.5">
         <div
@@ -389,7 +399,7 @@
             </span>
           </button>
 
-          <!-- 4) Nöbetçi (Indigo/Purple) -->
+          <!-- 4) Nöbetçi (Indigo) -->
           <button
             type="button"
             data-status="nobetci"
@@ -455,7 +465,7 @@
             <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M12.04 2a9.9 9.9 0 0 0-8.48 15.02L2 22l5.12-1.52A9.9 9.9 0 1 0 12.04 2zm5.79 14.02c-.24.68-1.42 1.3-1.97 1.38-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.97-1.29-4.91-4.3-5.06-4.5-.15-.2-1.21-1.61-1.21-3.07s.76-2.18 1.04-2.48c.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.29.5-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.05 1.13 1.01 2.09 1.32 2.39 1.47.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.72.81 2.02.96.3.15.49.22.57.35.07.12.07.72-.17 1.4z" />
             </svg>
-            <span id="copyWaText">WhatsApp Özetini Kopyala</span>
+            <span id="copyWaText">WhatsApp Özeti Kopyala</span>
           </button>
         </div>
 
@@ -479,7 +489,7 @@
         </div>
 
         <!-- Sayısal Apolet Sıralı Liste -->
-        <div id="recordsList" class="divide-y divide-slate-100 flex-1 min-h-[116px] max-h-[220px] overflow-y-auto"></div>
+        <div id="recordsList" class="divide-y divide-slate-100 flex-1 min-h-[116px] max-h-[240px] overflow-y-auto"></div>
       </section>
     </main>
   </div>
@@ -606,7 +616,7 @@
               <span>Fotoğraf Seç veya Kamera ile Çek</span>
               <input id="photoFileInput" type="file" accept="image/*" class="hidden" />
             </label>
-            <p class="text-[10px] text-slate-500">Görsel otomatik olarak 800px genişliğe sıkıştırılarak kaydedilir.</p>
+            <p class="text-[10px] text-slate-500">Görsel otomatik 800px genişliğe sıkıştırılıp tüm telefonlara canlı gönderilir.</p>
           </div>
 
           <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3">
@@ -622,7 +632,7 @@
           <div class="p-3 rounded-2xl bg-rose-50 border border-rose-200 space-y-2">
             <div class="text-xs font-extrabold text-rose-800">Listeyi Temizle</div>
             <p class="text-[11px] text-rose-700/90">
-              Seçili tarih ve öğündeki tüm yoklama bildirimlerini siler. Güvenlik için iki kez dokunun.
+              Seçili tarih ve öğündeki tüm online yoklama bildirimlerini veritabanından siler. Güvenlik için iki kez dokunun.
             </p>
             <button
               id="clearMealListBtn"
@@ -637,13 +647,13 @@
         <!-- SEKME B: MENÜ JSON DÜZENLE -->
         <div id="adminTabJson" class="hidden space-y-3">
           <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-extrabold text-slate-800">AYLIK_MENU JSON Verisi</span>
+            <span class="text-xs font-extrabold text-slate-800">AYLIK_MENU JSON Verisi (Online)</span>
             <button id="copyMenuJsonBtn" type="button" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold transition-colors">
               JSON Kopyala
             </button>
           </div>
           <p class="text-[10.5px] text-slate-500 leading-snug">
-            Gelecek aylar için <code class="px-1 py-0.5 rounded bg-slate-200 text-slate-800 font-mono">YYYY-MM-DD</code> anahtarlı menüyü buradan görüntüleyebilir veya güncelleyebilirsiniz.
+            Gelecek aylar için <code class="px-1 py-0.5 rounded bg-slate-200 text-slate-800 font-mono">YYYY-MM-DD</code> anahtarlı menüyü Firebase'e kaydederek tüm bölükte güncelleyebilirsiniz.
           </p>
           <textarea
             id="menuJsonTextarea"
@@ -653,7 +663,7 @@
           ></textarea>
           <div class="flex items-center gap-2">
             <button id="saveMenuJsonBtn" type="button" class="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:scale-[0.99] text-white text-xs font-extrabold transition-all">
-              JSON Menüyü Kaydet
+              Online Menüyü Kaydet
             </button>
             <button id="restoreDefaultMenuBtn" type="button" class="shrink-0 px-3 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-extrabold transition-all">
               Varsayılana Dön
@@ -700,14 +710,20 @@
   <div id="toastContainer" class="fixed bottom-3 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md pointer-events-none space-y-1.5"></div>
 
   <!-- ======================================================================= -->
-  <!-- UYGULAMA JAVASCRIPT KODU (SAF VANILLA JS + LOCALSTORAGE)                -->
+  <!-- UYGULAMA JAVASCRIPT KODU (FIREBASE REST API + SSE + VANILLA JS)         -->
   <!-- ======================================================================= -->
   <script>
     (function () {
       'use strict';
 
       /* =====================================================================
-       * 1. ARALIK 2026 YEMEK LİSTESİ (31 GÜN x 3 ÖĞÜN x 5 KALEM)
+       * 1. FIREBASE REALTIME DATABASE YAPILANDIRMASI
+       * ===================================================================== */
+      const DB_URL = 'https://yemek-16-default-rtdb.firebaseio.com';
+      const IDENTITY_KEY = 'asem_user_identity';
+
+      /* =====================================================================
+       * 2. ARALIK 2026 RESMİ YEMEK LİSTESİ (31 GÜN x 3 ÖĞÜN x 5 KALEM)
        * ===================================================================== */
       const AYLIK_MENU = {
         '2026-12-01': {
@@ -851,26 +867,26 @@
         '2026-12-24': {
           gun: 'Perşembe',
           sabah: ['Kaşar Peynir', 'Kokteyl Zeytin', 'Yumurta', 'Reçel', 'Açma'],
-          ogle: ['Mercimek Çorbası', 'Fırın Balık', 'Napolitan Soslu Makarna', 'Mevsim Salata', 'Mandalina'],
+          ogle: ['Mercimek Çorbası', 'Rosto Köfte', 'Napolitan Soslu Makarna', 'Mevsim Salata', 'Mandalina'],
           aksam: ['Kr. Sebze Çorba', 'Mantarlı Piliç Sote', 'Arpa Şehriyeli Pirinç Pilavı', 'Çayır Borani', 'Sütlü Kadayıf'],
         },
         '2026-12-25': {
           gun: 'Cuma',
           sabah: ['Beyaz Peynir', 'Kokteyl Zeytin', 'Domates Salatalık', 'Fındık Kreması', 'Yumurta'],
-          ogle: ['Tarhana Çorbası', 'Rosto Köfte', 'Kavurma Makarna', 'Yeşil Salata', 'Portakal Şöleni'],
+          ogle: ['Tarhana Çorbası', 'Fırın Balık', 'Kavurma Makarna', 'Yeşil Salata', 'Portakal Şöleni'],
           aksam: ['Muradiye Çorba', 'Yaprak Sarma Patlıcan', 'Peynirli Rulo Börek', 'Kısır', 'Elma'],
         },
         '2026-12-26': {
           gun: 'Cumartesi',
           sabah: ['Kaşar Peyniri', 'Siyah Zeytin', 'Lorlu Omlet', 'Tahin Helva', 'Patatesli Poğaça'],
-          ogle: ['Tel Şehriyeli Domates Çorbası', 'Mevsim Türlü', 'Fırın Makarna', 'Mücver', 'Sarı Burma'],
-          aksam: ['Ezogelin Çorbası', 'Piliç Külbastı', 'Ketçaplı Makarna', 'Ayran', 'Muz'],
+          ogle: ['Tel Şehriyeli Domates Çorbası', 'Mevsim Türlü', 'Fırın Makarna', 'Mücver', 'Armut'],
+          aksam: ['Ezogelin Çorbası', 'Piliç Külbastı', 'Ketçaplı Makarna', 'Ayran', 'Bisküvi Pastası'],
         },
         '2026-12-27': {
           gun: 'Pazar',
           sabah: ['Beyaz Peynir', 'Kokteyl Zeytin', 'Patates Kızartması', 'Söğüş Salata', 'Yumurta'],
-          ogle: ['Yayla Çorbası', 'Pırasa', 'Peynirli Makarna', 'Karışık Salata', 'Armut'],
-          aksam: ['Domates Çorbası', 'Taze Fasulye', 'Su Böreği', 'Çiğ Köfte', 'Bisküvi Pastası'],
+          ogle: ['Yayla Çorbası', 'Pırasa', 'Peynirli Makarna', 'Karışık Salata', 'Sarı Burma'],
+          aksam: ['Domates Çorbası', 'Taze Fasulye', 'Su Böreği', 'Çiğ Köfte', 'Muz'],
         },
         '2026-12-28': {
           gun: 'Pazartesi',
@@ -893,13 +909,13 @@
         '2026-12-31': {
           gun: 'Perşembe',
           sabah: ['Beyaz Peynir', 'Kokteyl Zeytin', 'Kaşarlı Yumurta', 'Bal', 'Karaköy'],
-          ogle: ['Tarhana Çorbası', 'Etli Nohut', 'Pirinç Pilavı', 'Yoğurtlu Salatalık', 'Elma'],
-          aksam: ['Mercimek Çorbası', 'Piliç Roti', 'İç Pilav', 'Ayran', 'Ev Baklavası'],
+          ogle: ['Tarhana Çorbası', 'Etli Nohut', 'Tel Şehriyeli Pirinç Pilavı', 'Yoğurtlu Salatalık', 'Elma'],
+          aksam: ['Mercimek Çorbası', 'Piliç Roti', 'İç Pilav', 'Ayran', 'Ev Baklavası / Karışık Meyve'],
         },
       };
 
       /* =====================================================================
-       * 2. TAM 184 KİŞİLİK 47. BÖLÜK APOLET LİSTESİ (1 - 184)
+       * 3. TAM 184 KİŞİLİK 47. BÖLÜK APOLET LİSTESİ (1 - 184)
        * ===================================================================== */
       const BOLUK_LISTESI = [
         { no: '1', name: 'İsmet Mutlu FAKİR' },
@@ -1089,12 +1105,8 @@
       ];
 
       /* =====================================================================
-       * 3. SABİTLER, ÖĞÜN VE DURUM YAPILANDIRMASI
+       * 4. ÖĞÜN VE DURUM YAPILANDIRMASI
        * ===================================================================== */
-      const IDENTITY_KEY = 'asem_user_identity';
-      const STATE_KEY = 'asem_yoklama_state_v5';
-      const MENU_OVERRIDE_KEY = 'asem_menu_override_v5';
-
       const MEAL_CONFIG = {
         sabah: {
           label: 'Sabah',
@@ -1153,7 +1165,7 @@
       };
 
       /* =====================================================================
-       * 4. YARDIMCI FONKSİYONLAR (TARİH, SAAT, TÜRKÇE ARAMA, TEMİZLEME)
+       * 5. YARDIMCI FONKSİYONLAR (TARİH, SAAT, TÜRKÇE ARAMA, TEMİZLEME)
        * ===================================================================== */
       function getLocalDateKey(dt = new Date()) {
         const y = dt.getFullYear();
@@ -1205,7 +1217,6 @@
           .replace(/'/g, '&#039;');
       }
 
-      // 1-3 rakamlı apolet numarasını temizler (örn: "098" -> "98")
       function normalizeApolet(val) {
         const digits = String(val || '').replace(/\D/g, '').slice(0, 3);
         if (!digits) return '';
@@ -1213,7 +1224,6 @@
         return Number.isNaN(parsed) || parsed <= 0 ? '' : String(parsed);
       }
 
-      // Türkçe karakter duyarlı arama normalleştirici (İ/i/I/ı, Ş/ş, Ğ/ğ, Ü/ü, Ö/ö, Ç/ç)
       function trNormalize(str) {
         return String(str || '')
           .replace(/İ/g, 'i')
@@ -1228,9 +1238,9 @@
       }
 
       /* =====================================================================
-       * 5. UYGULAMA DURUMU (STATE) VE LOCALSTORAGE YÖNETİMİ
+       * 6. UYGULAMA DURUMU (STATE) VE CANLI SENKRONİZASYON DEĞİŞKENLERİ
        * ===================================================================== */
-      let menuData = loadMenuData();
+      let menuData = JSON.parse(JSON.stringify(AYLIK_MENU));
       const todayKey = getLocalDateKey();
       const autoMealKey = detectAutoMeal();
       const isTodayInMenu = Boolean(menuData[todayKey]);
@@ -1250,76 +1260,24 @@
       let activeFilter = 'all';
       let activeAdminTab = 'general';
 
-      let appState = loadAppState();
+      // Canlı veritabanı önbelleği (seçili slot + genel)
+      const liveCache = {
+        records: {}, // { "YYYY-MM-DD_meal": { "184": { no, name, status, time } } }
+        photos: {},  // { "YYYY-MM-DD_meal": "data:image/jpeg;base64,..." }
+        locks: {},   // { "YYYY-MM-DD_meal": true/false }
+      };
+
       let identity = loadIdentity();
       let isEditingIdentity = !identity;
       let pendingDeleteApolet = null;
       let clearListArmed = false;
 
+      let recordsSSE = null;
+      let fallbackTimer = null;
+      let isSyncing = false;
+
       function getSlotKey(dateKey = activeDate, meal = activeMeal) {
         return `${dateKey}_${meal}`;
-      }
-
-      function loadMenuData() {
-        try {
-          const raw = localStorage.getItem(MENU_OVERRIDE_KEY);
-          if (raw) {
-            const parsed = JSON.parse(raw);
-            if (parsed && typeof parsed === 'object' && !Array.isArray(parsed) && Object.keys(parsed).length > 0) {
-              return parsed;
-            }
-          }
-        } catch (err) {
-          console.error('Özel menü okunamadı:', err);
-        }
-        return JSON.parse(JSON.stringify(AYLIK_MENU));
-      }
-
-      function saveMenuOverride(newMenuObj) {
-        menuData = newMenuObj;
-        try {
-          localStorage.setItem(MENU_OVERRIDE_KEY, JSON.stringify(newMenuObj));
-        } catch (err) {
-          console.error('Menü kaydedilemedi:', err);
-          showToast('Menü kaydedilemedi (depolama sınırına ulaşıldı).', 'error');
-        }
-      }
-
-      function loadAppState() {
-        try {
-          const raw = localStorage.getItem(STATE_KEY);
-          if (raw) {
-            const parsed = JSON.parse(raw);
-            if (parsed && parsed.records && parsed.photos && parsed.locks) {
-              return parsed;
-            }
-          }
-        } catch (err) {
-          console.error('Uygulama durumu okunamadı:', err);
-        }
-
-        const initSlot = `${defaultDateKey}_${autoMealKey}`;
-        return {
-          records: {
-            [initSlot]: [
-              { apolet: '10', name: 'Bekir İlker ERDEM', status: 'istirahatli', time: '11:48' },
-              { apolet: '11', name: 'Azmi KOÇ', status: 'izinli', time: '11:55' },
-              { apolet: '98', name: 'Mustafa BİÇİCİ', status: 'yemeyecek', time: '12:06' },
-              { apolet: '153', name: 'Serhat KAFA', status: 'nobetci', time: '12:14' },
-            ],
-          },
-          photos: {},
-          locks: {},
-        };
-      }
-
-      function saveAppState() {
-        try {
-          localStorage.setItem(STATE_KEY, JSON.stringify(appState));
-        } catch (err) {
-          console.error('Uygulama durumu kaydedilemedi:', err);
-          showToast('Depolama alanı dolu! Eski bir fotoğrafı kaldırıp tekrar deneyin.', 'error');
-        }
       }
 
       function loadIdentity() {
@@ -1346,16 +1304,193 @@
         } catch (_) {}
       }
 
-      function getCurrentRecords() {
-        return appState.records[getSlotKey()] || [];
+      function getCurrentRecordsArray() {
+        const map = liveCache.records[getSlotKey()] || {};
+        return Object.values(map).filter((r) => r && r.no && r.name);
       }
 
-      function setCurrentRecords(list) {
-        appState.records[getSlotKey()] = list;
+      function isCurrentLocked() {
+        return Boolean(liveCache.locks[getSlotKey()]);
+      }
+
+      function getCurrentPhoto() {
+        return liveCache.photos[getSlotKey()] || '';
       }
 
       /* =====================================================================
-       * 6. TOAST BİLDİRİMİ VE PANO KOPYALAMA
+       * 7. BAĞLANTI GÖSTERGESİ VE FIREBASE REST + SSE İŞLEMLERİ
+       * ===================================================================== */
+      function setConnectionStatus(mode) {
+        const badge = document.getElementById('connBadge');
+        const dot = document.getElementById('connDot');
+        const text = document.getElementById('connText');
+        if (!badge || !dot || !text) return;
+
+        if (mode === 'live') {
+          badge.className = 'inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[9px] font-extrabold leading-none shrink-0';
+          dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse';
+          text.textContent = 'Canlı';
+        } else if (mode === 'syncing') {
+          badge.className = 'inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-[9px] font-extrabold leading-none shrink-0';
+          dot.className = 'w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse';
+          text.textContent = 'Senkronize...';
+        } else {
+          badge.className = 'inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-rose-500/20 border border-rose-400/40 text-rose-300 text-[9px] font-extrabold leading-none shrink-0';
+          dot.className = 'w-1.5 h-1.5 rounded-full bg-rose-500';
+          text.textContent = 'Çevrimdışı';
+        }
+      }
+
+      async function fbRequest(path, method = 'GET', body = undefined) {
+        const opts = {
+          method,
+          headers: { 'Content-Type': 'application/json' },
+        };
+        if (body !== undefined) {
+          opts.body = JSON.stringify(body);
+        }
+        const res = await fetch(`${DB_URL}${path}.json`, opts);
+        if (!res.ok) {
+          throw new Error(`Firebase HTTP ${res.status}`);
+        }
+        return res.json();
+      }
+
+      // Aktif tarih & öğün için tüm düğümleri (records, photo, lock, customMenu) çeker
+      async function syncActiveSlot(showSyncBadge = false) {
+        if (isSyncing) return;
+        isSyncing = true;
+        if (showSyncBadge) setConnectionStatus('syncing');
+
+        const dKey = activeDate;
+        const mKey = activeMeal;
+        const sKey = getSlotKey(dKey, mKey);
+
+        try {
+          const [recObj, photoVal, lockVal, customMenuVal] = await Promise.all([
+            fbRequest(`/records/${dKey}/${mKey}`),
+            fbRequest(`/photos/${dKey}/${mKey}`),
+            fbRequest(`/locks/${dKey}/${mKey}`),
+            fbRequest('/customMenu'),
+          ]);
+
+          liveCache.records[sKey] = recObj && typeof recObj === 'object' ? recObj : {};
+          liveCache.photos[sKey] = typeof photoVal === 'string' ? photoVal : '';
+          liveCache.locks[sKey] = Boolean(lockVal);
+
+          // Özel menü varsa varsayılan Aralık 2026 menüsüyle birleştir
+          if (customMenuVal && typeof customMenuVal === 'object' && !Array.isArray(customMenuVal)) {
+            menuData = Object.assign(JSON.parse(JSON.stringify(AYLIK_MENU)), customMenuVal);
+          } else {
+            menuData = JSON.parse(JSON.stringify(AYLIK_MENU));
+          }
+
+          setConnectionStatus('live');
+          renderAll();
+          if (!document.getElementById('adminModal').classList.contains('hidden')) {
+            syncAdminModal();
+          }
+        } catch (err) {
+          console.error('Firebase senkronizasyon hatası:', err);
+          setConnectionStatus('offline');
+        } finally {
+          isSyncing = false;
+        }
+      }
+
+      // Seçili öğünün kayıtlarına SSE (EventSource) ile anlık abone olur
+      function connectRealtimeStream() {
+        if (recordsSSE) {
+          try {
+            recordsSSE.close();
+          } catch (_) {}
+          recordsSSE = null;
+        }
+
+        const dKey = activeDate;
+        const mKey = activeMeal;
+        const sKey = getSlotKey(dKey, mKey);
+
+        if (typeof EventSource === 'undefined') {
+          return;
+        }
+
+        try {
+          const url = `${DB_URL}/records/${dKey}/${mKey}.json`;
+          recordsSSE = new EventSource(url);
+
+          recordsSSE.onopen = () => {
+            setConnectionStatus('live');
+          };
+
+          recordsSSE.addEventListener('put', (ev) => {
+            try {
+              const payload = JSON.parse(ev.data);
+              if (!payload) return;
+              if (payload.path === '/') {
+                liveCache.records[sKey] = payload.data && typeof payload.data === 'object' ? payload.data : {};
+              } else {
+                const key = payload.path.replace(/^\//, '').split('/')[0];
+                if (!liveCache.records[sKey]) liveCache.records[sKey] = {};
+                if (payload.data === null) {
+                  delete liveCache.records[sKey][key];
+                } else {
+                  liveCache.records[sKey][key] = payload.data;
+                }
+              }
+              setConnectionStatus('live');
+              renderStatusButtons();
+              renderLiveList();
+            } catch (e) {
+              console.error('SSE put işleme hatası:', e);
+            }
+          });
+
+          recordsSSE.addEventListener('patch', (ev) => {
+            try {
+              const payload = JSON.parse(ev.data);
+              if (!payload || !payload.data) return;
+              if (!liveCache.records[sKey]) liveCache.records[sKey] = {};
+              Object.assign(liveCache.records[sKey], payload.data);
+              setConnectionStatus('live');
+              renderStatusButtons();
+              renderLiveList();
+            } catch (e) {
+              console.error('SSE patch işleme hatası:', e);
+            }
+          });
+
+          recordsSSE.onerror = () => {
+            // Mobil tarayıcılar arka planda SSE'yi kapatabilir; 5 sn fallback devrede kalır
+            if (!navigator.onLine) {
+              setConnectionStatus('offline');
+            }
+          };
+        } catch (err) {
+          console.error('SSE başlatma hatası:', err);
+        }
+      }
+
+      function switchSlotAndSync() {
+        activeFilter = 'all';
+        pendingDeleteApolet = null;
+        clearListArmed = false;
+        renderAll();
+        connectRealtimeStream();
+        syncActiveSlot(true);
+      }
+
+      function startFallbackPolling() {
+        if (fallbackTimer) clearInterval(fallbackTimer);
+        fallbackTimer = setInterval(() => {
+          if (document.visibilityState === 'visible') {
+            syncActiveSlot(false);
+          }
+        }, 5000);
+      }
+
+      /* =====================================================================
+       * 8. TOAST BİLDİRİMİ VE PANO KOPYALAMA
        * ===================================================================== */
       function showToast(message, type = 'success') {
         const container = document.getElementById('toastContainer');
@@ -1402,7 +1537,7 @@
       }
 
       /* =====================================================================
-       * 7. ARAYÜZ ÇİZİM (RENDER) FONKSİYONLARI
+       * 9. ARAYÜZ ÇİZİM (RENDER) FONKSİYONLARI
        * ===================================================================== */
       function renderDateAndMealBar() {
         const dates = sortedMenuDates();
@@ -1442,7 +1577,7 @@
         const dayEntry = menuData[activeDate];
         const dishes = dayEntry && Array.isArray(dayEntry[activeMeal]) ? dayEntry[activeMeal] : [];
         const cfg = MEAL_CONFIG[activeMeal];
-        const isLocked = Boolean(appState.locks[getSlotKey()]);
+        const isLocked = isCurrentLocked();
 
         const grid = document.getElementById('miniTabldotGrid');
         grid.innerHTML = [0, 1, 2, 3, 4]
@@ -1468,7 +1603,7 @@
         document.getElementById('tabldotFooterBadge').textContent = cfg.footer;
         document.getElementById('miniLockPill').classList.toggle('hidden', !isLocked);
 
-        const photoData = appState.photos[getSlotKey()];
+        const photoData = getCurrentPhoto();
         const filledBtn = document.getElementById('photoFilledBtn');
         const emptyBtn = document.getElementById('photoEmptyBtn');
 
@@ -1504,9 +1639,9 @@
       }
 
       function renderStatusButtons() {
-        const list = getCurrentRecords();
-        const myRec = identity ? list.find((r) => normalizeApolet(r.apolet) === identity.no) : null;
-        const isLocked = Boolean(appState.locks[getSlotKey()]);
+        const list = getCurrentRecordsArray();
+        const myRec = identity ? list.find((r) => normalizeApolet(r.no) === identity.no) : null;
+        const isLocked = isCurrentLocked();
 
         document.getElementById('lockedNoticeBanner').classList.toggle('hidden', !isLocked);
 
@@ -1536,8 +1671,8 @@
       }
 
       function renderLiveList() {
-        const sorted = [...getCurrentRecords()].sort(
-          (a, b) => (parseInt(a.apolet, 10) || 0) - (parseInt(b.apolet, 10) || 0)
+        const sorted = [...getCurrentRecordsArray()].sort(
+          (a, b) => (parseInt(a.no, 10) || 0) - (parseInt(b.no, 10) || 0)
         );
 
         const counts = {
@@ -1580,7 +1715,7 @@
         listEl.innerHTML = visible
           .map((item) => {
             const cfg = STATUS_CONFIG[item.status] || STATUS_CONFIG.yemeyecek;
-            const itemNo = normalizeApolet(item.apolet);
+            const itemNo = normalizeApolet(item.no);
             const isMe = identity && identity.no === itemNo;
             const isArming = pendingDeleteApolet === itemNo;
 
@@ -1592,7 +1727,7 @@
                   </span>
                   <div class="min-w-0 flex items-center gap-1.5">
                     <span class="text-xs font-bold text-slate-900 truncate">${escapeHtml(item.name)}</span>
-                    <span class="text-[10px] font-mono text-slate-400 shrink-0">${escapeHtml(item.time)}</span>
+                    <span class="text-[10px] font-mono text-slate-400 shrink-0">${escapeHtml(item.time || '')}</span>
                   </div>
                 </div>
 
@@ -1632,7 +1767,7 @@
       }
 
       /* =====================================================================
-       * 8. ARANABİLİR 184 KİŞİLİK BÖLÜK LİSTESİ DROPDOWN
+       * 10. ARANABİLİR 184 KİŞİLİK BÖLÜK LİSTESİ DROPDOWN
        * ===================================================================== */
       function showRosterDropdown(query = '') {
         const dd = document.getElementById('rosterDropdown');
@@ -1673,10 +1808,10 @@
       }
 
       /* =====================================================================
-       * 9. TEK DOKUNUŞLA DURUM KAYDI & WHATSAPP ÖZETİ
+       * 11. ONLINE DURUM KAYDI, SİLME VE WHATSAPP ÖZETİ
        * ===================================================================== */
-      function submitStatus(statusKey) {
-        if (appState.locks[getSlotKey()]) {
+      async function submitStatus(statusKey) {
+        if (isCurrentLocked()) {
           showToast('Bildirim süresi doldu / Kilitli.', 'error');
           return;
         }
@@ -1687,31 +1822,57 @@
           return;
         }
 
-        const list = [...getCurrentRecords()];
-        const existingIndex = list.findIndex((r) => normalizeApolet(r.apolet) === identity.no);
+        const sKey = getSlotKey();
         const record = {
-          apolet: identity.no,
+          no: identity.no,
           name: identity.name,
           status: statusKey,
           time: getNowHM(),
         };
 
-        if (existingIndex !== -1) {
-          list[existingIndex] = record;
-        } else {
-          list.push(record);
-        }
-
-        setCurrentRecords(list);
+        // Anında ekranda göster (iyimser güncelleme)
+        if (!liveCache.records[sKey]) liveCache.records[sKey] = {};
+        liveCache.records[sKey][identity.no] = record;
         pendingDeleteApolet = null;
-        saveAppState();
-        renderAll();
-        showToast(`${identity.no} — ${STATUS_CONFIG[statusKey].label} olarak kaydedildi.`, 'success');
+        renderStatusButtons();
+        renderLiveList();
+
+        try {
+          setConnectionStatus('syncing');
+          await fbRequest(`/records/${activeDate}/${activeMeal}/${identity.no}`, 'PUT', record);
+          setConnectionStatus('live');
+          showToast(`${identity.no} — ${STATUS_CONFIG[statusKey].label} olarak kaydedildi.`, 'success');
+        } catch (err) {
+          console.error('Kayıt gönderme hatası:', err);
+          setConnectionStatus('offline');
+          showToast('Sunucuya bağlanılamadı! İnternet bağlantınızı kontrol edin.', 'error');
+        }
+      }
+
+      async function deleteRecordByApolet(apoletNo, successMsg) {
+        const sKey = getSlotKey();
+        if (liveCache.records[sKey]) {
+          delete liveCache.records[sKey][apoletNo];
+        }
+        pendingDeleteApolet = null;
+        renderStatusButtons();
+        renderLiveList();
+
+        try {
+          setConnectionStatus('syncing');
+          await fbRequest(`/records/${activeDate}/${activeMeal}/${apoletNo}`, 'DELETE');
+          setConnectionStatus('live');
+          showToast(successMsg, 'info');
+        } catch (err) {
+          console.error('Kayıt silme hatası:', err);
+          setConnectionStatus('offline');
+          showToast('Kayıt silinirken bağlantı hatası oluştu.', 'error');
+        }
       }
 
       function copyWhatsappSummary() {
-        const sorted = [...getCurrentRecords()].sort(
-          (a, b) => (parseInt(a.apolet, 10) || 0) - (parseInt(b.apolet, 10) || 0)
+        const sorted = [...getCurrentRecordsArray()].sort(
+          (a, b) => (parseInt(a.no, 10) || 0) - (parseInt(b.no, 10) || 0)
         );
         const mealUpper = MEAL_CONFIG[activeMeal].label.toLocaleUpperCase('tr-TR');
 
@@ -1738,7 +1899,7 @@
         } else {
           sorted.forEach((r) => {
             const stText = STATUS_CONFIG[r.status] ? STATUS_CONFIG[r.status].label : r.status;
-            lines.push(`• *${normalizeApolet(r.apolet)}* ${r.name} — ${stText}`);
+            lines.push(`• *${normalizeApolet(r.no)}* ${r.name} — ${stText}`);
           });
         }
 
@@ -1747,7 +1908,7 @@
           btnText.textContent = 'Kopyalandı!';
           showToast('WhatsApp özet mesajı panoya kopyalandı.', 'success');
           setTimeout(() => {
-            btnText.textContent = 'WhatsApp Özetini Kopyala';
+            btnText.textContent = 'WhatsApp Özeti Kopyala';
           }, 1800);
         } else {
           showToast('Panoya kopyalama başarısız oldu.', 'error');
@@ -1755,7 +1916,7 @@
       }
 
       /* =====================================================================
-       * 10. AYLIK YEMEK LİSTESİ MODALI (31 GÜN + ARAMA)
+       * 12. AYLIK YEMEK LİSTESİ MODALI (31 GÜN + ARAMA)
        * ===================================================================== */
       function renderMonthlyList(searchTerm = '') {
         const q = trNormalize(searchTerm.trim());
@@ -1853,7 +2014,7 @@
       }
 
       /* =====================================================================
-       * 11. NÖBETÇİ YÖNETİM PANELİ (FOTOĞRAF / KİLİT / TEMİZLE / JSON)
+       * 13. NÖBETÇİ YÖNETİM PANELİ (ONLINE FOTOĞRAF / KİLİT / TEMİZLE / JSON)
        * ===================================================================== */
       function openAdminModal(tab = 'general') {
         activeAdminTab = tab;
@@ -1867,10 +2028,9 @@
       }
 
       function syncAdminModal() {
-        const slot = getSlotKey();
         const mealLabel = MEAL_CONFIG[activeMeal].label;
-        const isLocked = Boolean(appState.locks[slot]);
-        const photo = appState.photos[slot];
+        const isLocked = isCurrentLocked();
+        const photo = getCurrentPhoto();
 
         document.getElementById('adminContextSubtitle').textContent = `${formatNumericDate(activeDate)} — ${mealLabel}`;
         document.getElementById('adminPhotoHeading').textContent = `${mealLabel} Yemeği Fotoğrafı`;
@@ -1906,7 +2066,7 @@
         }
 
         const clearBtn = document.getElementById('clearMealListBtn');
-        const recCount = getCurrentRecords().length;
+        const recCount = getCurrentRecordsArray().length;
         clearBtn.textContent = clearListArmed
           ? `Emin misiniz? (${recCount} kayıt silinecek)`
           : `Listeyi Temizle (${mealLabel})`;
@@ -1927,7 +2087,7 @@
         const reader = new FileReader();
         reader.onload = function (ev) {
           const img = new Image();
-          img.onload = function () {
+          img.onload = async function () {
             try {
               const maxWidth = 800;
               let w = img.width;
@@ -1943,14 +2103,19 @@
               canvas.height = h;
               canvas.getContext('2d').drawImage(img, 0, 0, w, h);
 
-              appState.photos[getSlotKey()] = canvas.toDataURL('image/jpeg', 0.72);
-              saveAppState();
+              const compressed = canvas.toDataURL('image/jpeg', 0.65);
+              liveCache.photos[getSlotKey()] = compressed;
               renderMiniTabldotAndPhoto();
               syncAdminModal();
-              showToast(`${MEAL_CONFIG[activeMeal].label} fotoğrafı yüklendi.`, 'success');
+
+              setConnectionStatus('syncing');
+              await fbRequest(`/photos/${activeDate}/${activeMeal}`, 'PUT', compressed);
+              setConnectionStatus('live');
+              showToast(`${MEAL_CONFIG[activeMeal].label} fotoğrafı canlı olarak yüklendi.`, 'success');
             } catch (err) {
-              console.error('Görsel işleme hatası:', err);
-              showToast('Fotoğraf sıkıştırılırken hata oluştu.', 'error');
+              console.error('Fotoğraf yükleme hatası:', err);
+              setConnectionStatus('offline');
+              showToast('Fotoğraf yüklenirken bağlantı hatası oluştu.', 'error');
             }
           };
           img.src = ev.target.result;
@@ -1960,7 +2125,7 @@
       }
 
       /* =====================================================================
-       * 12. OLAY DİNLEYİCİLERİ VE BAŞLATMA
+       * 14. OLAY DİNLEYİCİLERİ VE BAŞLATMA
        * ===================================================================== */
       function bindEvents() {
         // Gün değiştirme
@@ -1969,9 +2134,7 @@
           const idx = dates.indexOf(activeDate);
           if (idx > 0) {
             activeDate = dates[idx - 1];
-            activeFilter = 'all';
-            pendingDeleteApolet = null;
-            renderAll();
+            switchSlotAndSync();
           }
         });
 
@@ -1980,34 +2143,29 @@
           const idx = dates.indexOf(activeDate);
           if (idx !== -1 && idx < dates.length - 1) {
             activeDate = dates[idx + 1];
-            activeFilter = 'all';
-            pendingDeleteApolet = null;
-            renderAll();
+            switchSlotAndSync();
           }
         });
 
         document.getElementById('resetTodayBtn').addEventListener('click', () => {
           activeDate = defaultDateKey;
           activeMeal = detectAutoMeal();
-          activeFilter = 'all';
-          pendingDeleteApolet = null;
-          renderAll();
+          switchSlotAndSync();
           showToast(isTodayInMenu ? 'Bugünün menüsüne dönüldü.' : '1 Aralık 2026 menüsüne dönüldü.', 'info');
         });
 
         // Öğün sekmeleri
         document.querySelectorAll('.meal-tab').forEach((btn) => {
           btn.addEventListener('click', () => {
+            if (activeMeal === btn.dataset.meal) return;
             activeMeal = btn.dataset.meal;
-            activeFilter = 'all';
-            pendingDeleteApolet = null;
-            renderAll();
+            switchSlotAndSync();
           });
         });
 
         // Fotoğraf büyütme (Lightbox) & Yükleme kısayolu
         document.getElementById('photoFilledBtn').addEventListener('click', () => {
-          const photo = appState.photos[getSlotKey()];
+          const photo = getCurrentPhoto();
           if (!photo) return;
           document.getElementById('lightboxImg').src = photo;
           document.getElementById('lightboxCaption').textContent = `47.BL. ASEM — ${formatTurkishFullDate(activeDate)} (${MEAL_CONFIG[activeMeal].label})`;
@@ -2056,7 +2214,7 @@
           showToast(`Kimliğiniz kaydedildi: ${no} - ${nm}`, 'success');
         });
 
-        // Manuel Apolet input (listede eşleşirse ismi otomatik doldurur)
+        // Manuel Apolet input
         document.getElementById('manualApoletInput').addEventListener('input', (e) => {
           e.target.value = e.target.value.replace(/\D/g, '').slice(0, 3);
           const cleanNo = normalizeApolet(e.target.value);
@@ -2107,15 +2265,12 @@
 
         // Kaydımı İptal Et
         document.getElementById('cancelMyRecordBtn').addEventListener('click', () => {
-          if (appState.locks[getSlotKey()]) {
+          if (isCurrentLocked()) {
             showToast('Bildirim süresi doldu / Kilitli.', 'error');
             return;
           }
           if (!identity) return;
-          setCurrentRecords(getCurrentRecords().filter((r) => normalizeApolet(r.apolet) !== identity.no));
-          saveAppState();
-          renderAll();
-          showToast('Kaydınız iptal edildi.', 'info');
+          deleteRecordByApolet(identity.no, 'Kaydınız iptal edildi.');
         });
 
         // Liste filtreleri
@@ -2134,11 +2289,7 @@
           const ap = btn.dataset.delApolet;
 
           if (pendingDeleteApolet === ap) {
-            setCurrentRecords(getCurrentRecords().filter((r) => normalizeApolet(r.apolet) !== ap));
-            pendingDeleteApolet = null;
-            saveAppState();
-            renderAll();
-            showToast(`${ap} numaralı kayıt silindi.`, 'info');
+            deleteRecordByApolet(ap, `${ap} numaralı kayıt silindi.`);
           } else {
             pendingDeleteApolet = ap;
             renderLiveList();
@@ -2169,10 +2320,8 @@
           const card = e.target.closest('.monthly-day-card');
           if (!card) return;
           activeDate = card.dataset.pickDate;
-          activeFilter = 'all';
-          pendingDeleteApolet = null;
           document.getElementById('monthlyModal').classList.add('hidden');
-          renderAll();
+          switchSlotAndSync();
           showToast(`${formatTurkishFullDate(activeDate)} menüsü açıldı.`, 'info');
         });
 
@@ -2193,36 +2342,60 @@
 
         document.getElementById('photoFileInput').addEventListener('change', handlePhotoFileSelect);
 
-        document.getElementById('removePhotoBtn').addEventListener('click', () => {
-          delete appState.photos[getSlotKey()];
-          saveAppState();
+        document.getElementById('removePhotoBtn').addEventListener('click', async () => {
+          liveCache.photos[getSlotKey()] = '';
           renderMiniTabldotAndPhoto();
           syncAdminModal();
-          showToast('Fotoğraf kaldırıldı.', 'info');
+          try {
+            setConnectionStatus('syncing');
+            await fbRequest(`/photos/${activeDate}/${activeMeal}`, 'DELETE');
+            setConnectionStatus('live');
+            showToast('Fotoğraf kaldırıldı.', 'info');
+          } catch (err) {
+            console.error('Fotoğraf silme hatası:', err);
+            setConnectionStatus('offline');
+            showToast('Fotoğraf kaldırılırken hata oluştu.', 'error');
+          }
         });
 
-        document.getElementById('toggleLockBtn').addEventListener('click', () => {
-          const slot = getSlotKey();
-          appState.locks[slot] = !appState.locks[slot];
-          saveAppState();
+        document.getElementById('toggleLockBtn').addEventListener('click', async () => {
+          const newLock = !isCurrentLocked();
+          liveCache.locks[getSlotKey()] = newLock;
           renderAll();
           syncAdminModal();
-          showToast(appState.locks[slot] ? 'Bildirim kilidi kapatıldı.' : 'Bildirim kilidi açıldı.', 'info');
+          try {
+            setConnectionStatus('syncing');
+            await fbRequest(`/locks/${activeDate}/${activeMeal}`, 'PUT', newLock);
+            setConnectionStatus('live');
+            showToast(newLock ? 'Bildirim kilidi kapatıldı.' : 'Bildirim kilidi açıldı.', 'info');
+          } catch (err) {
+            console.error('Kilit güncelleme hatası:', err);
+            setConnectionStatus('offline');
+            showToast('Kilit durumu güncellenemedi.', 'error');
+          }
         });
 
-        document.getElementById('clearMealListBtn').addEventListener('click', () => {
+        document.getElementById('clearMealListBtn').addEventListener('click', async () => {
           if (!clearListArmed) {
             clearListArmed = true;
             syncAdminModal();
             return;
           }
-          setCurrentRecords([]);
+          liveCache.records[getSlotKey()] = {};
           clearListArmed = false;
           pendingDeleteApolet = null;
-          saveAppState();
           renderAll();
           syncAdminModal();
-          showToast(`${MEAL_CONFIG[activeMeal].label} listesi temizlendi.`, 'info');
+          try {
+            setConnectionStatus('syncing');
+            await fbRequest(`/records/${activeDate}/${activeMeal}`, 'DELETE');
+            setConnectionStatus('live');
+            showToast(`${MEAL_CONFIG[activeMeal].label} listesi temizlendi.`, 'info');
+          } catch (err) {
+            console.error('Liste temizleme hatası:', err);
+            setConnectionStatus('offline');
+            showToast('Liste temizlenirken hata oluştu.', 'error');
+          }
         });
 
         document.getElementById('copyMenuJsonBtn').addEventListener('click', () => {
@@ -2231,7 +2404,7 @@
           else showToast('Kopyalama başarısız oldu.', 'error');
         });
 
-        document.getElementById('saveMenuJsonBtn').addEventListener('click', () => {
+        document.getElementById('saveMenuJsonBtn').addEventListener('click', async () => {
           const raw = document.getElementById('menuJsonTextarea').value.trim();
           if (!raw) {
             showToast('JSON alanı boş bırakılamaz.', 'error');
@@ -2246,32 +2419,58 @@
             if (dateKeys.length === 0) {
               throw new Error('YYYY-MM-DD formatında tarih bulunamadı');
             }
-            saveMenuOverride(parsed);
+            setConnectionStatus('syncing');
+            await fbRequest('/customMenu', 'PUT', parsed);
+            menuData = Object.assign(JSON.parse(JSON.stringify(AYLIK_MENU)), parsed);
             if (!menuData[activeDate]) activeDate = sortedMenuDates()[0];
+            setConnectionStatus('live');
             renderAll();
             syncAdminModal();
-            showToast(`${dateKeys.length} günlük yeni menü kaydedildi.`, 'success');
+            showToast(`${dateKeys.length} günlük yeni menü online kaydedildi.`, 'success');
           } catch (err) {
-            console.error('JSON doğrulama hatası:', err);
-            showToast('JSON formatı hatalı! Sözdizimini kontrol edin.', 'error');
+            console.error('JSON kaydetme hatası:', err);
+            showToast('JSON formatı hatalı veya bağlantı koptu!', 'error');
           }
         });
 
-        document.getElementById('restoreDefaultMenuBtn').addEventListener('click', () => {
+        document.getElementById('restoreDefaultMenuBtn').addEventListener('click', async () => {
           try {
-            localStorage.removeItem(MENU_OVERRIDE_KEY);
-          } catch (_) {}
-          menuData = JSON.parse(JSON.stringify(AYLIK_MENU));
-          if (!menuData[activeDate]) activeDate = defaultDateKey;
-          renderAll();
-          syncAdminModal();
-          showToast('Varsayılan Aralık 2026 listesine dönüldü.', 'info');
+            setConnectionStatus('syncing');
+            await fbRequest('/customMenu', 'DELETE');
+            menuData = JSON.parse(JSON.stringify(AYLIK_MENU));
+            if (!menuData[activeDate]) activeDate = defaultDateKey;
+            setConnectionStatus('live');
+            renderAll();
+            syncAdminModal();
+            showToast('Varsayılan Aralık 2026 listesine dönüldü.', 'info');
+          } catch (err) {
+            console.error('Varsayılan menü hatası:', err);
+            setConnectionStatus('offline');
+            showToast('Varsayılana dönerken bağlantı hatası oluştu.', 'error');
+          }
+        });
+
+        // İnternet bağlantısı geri geldiğinde otomatik senkronize et
+        window.addEventListener('online', () => {
+          connectRealtimeStream();
+          syncActiveSlot(true);
+        });
+        window.addEventListener('offline', () => {
+          setConnectionStatus('offline');
+        });
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'visible') {
+            syncActiveSlot(false);
+          }
         });
       }
 
       window.addEventListener('DOMContentLoaded', () => {
         bindEvents();
         renderAll();
+        connectRealtimeStream();
+        syncActiveSlot(true);
+        startFallbackPolling();
       });
     })();
   </script>
